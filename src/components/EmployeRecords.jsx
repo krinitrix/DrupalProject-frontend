@@ -1,3 +1,4 @@
+import axios from 'axios'
 import React, { useEffect } from 'react'
 
 const EmployeRecords = () => {
@@ -5,7 +6,20 @@ const EmployeRecords = () => {
     useEffect(()=>(fetchDetails),[])
 
     const fetchDetails=async ()=>{
-        const res= await fetch(`http://drupalproject.ddev.site/jsonapi/user/user`)//replace with axios
+        const res= await axios.get(`http://drupalproject.ddev.site/jsonapi/user/user`,{
+            auth:{
+
+                username: import.meta.env.VITE_username,
+                password: import.meta.env.VITE_password,
+
+            },
+            headers:{
+                'AUTH-METHOD': import.meta.env.VITE_AUTH-METHOD,
+                'Accept': 'application/vnd.api+json',
+                'Content-Type': 'application/vnd.api+json'
+                }
+        }
+    );
         const data= await res.json()
         console.log(data)
     }
