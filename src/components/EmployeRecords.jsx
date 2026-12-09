@@ -4,10 +4,10 @@ import React, { useEffect, useState } from 'react'
 const EmployeRecords = () => {
     const [users,setUsers]=useState([])
     useEffect( ()=>{ fetchDetails();},[])
-
+    const filter=`filter[anon][condition][path]=uid&filter[anon][condition][value]=0&filter[anon][condition][operator]=${encodeURIComponent('<>')}`
     const fetchDetails=async (data)=>{
         try{
-                const res= await axios.get(`/jsonapi/user/user  `,{
+                const res= await axios.get(`/jsonapi/user/user?${filter}`,{
                     auth:{
 
                         username: import.meta.env.VITE_username,
@@ -29,18 +29,33 @@ const EmployeRecords = () => {
         console.log(error);
     }
     }
+    
 
   return (
     <div>
-      <h2>Employee Names</h2>
-      <ul>
-        {users.map((user) => (
-          <li key={user.id}>
-            
-            {user.attributes.display_name}
-          </li>
-        ))}
-      </ul>
+      <h1>Employee Names</h1>
+      
+          <div className="container">
+              <table className="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Mail</th>
+                        <th>created at  </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {users.map((user) => (
+                        <tr key={user.id}>
+                            <td>{user.attributes.display_name}</td>
+                            <td>{user.attributes.mail}</td>
+                            <td>{user.attributes.created}</td>
+                        </tr>
+                    ))}
+                </tbody>
+              </table>
+          </div>
+      
     </div>
   )
 }
