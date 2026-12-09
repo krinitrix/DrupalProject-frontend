@@ -8,4 +8,13 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    proxy: {
+      '/jsonapi': {
+        target: 'http://drupalproject.ddev.site',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+  },
 })

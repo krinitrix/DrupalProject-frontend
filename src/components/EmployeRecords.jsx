@@ -1,13 +1,13 @@
 import axios from 'axios'
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 
 const EmployeRecords = () => {
-
-    useEffect(()=>(fetchDetails),[])
+    const [users,setUsers]=useState([])
+    useEffect( ()=>{ fetchDetails();},[])
 
     const fetchDetails=async (data)=>{
         try{
-                const res= await axios.get(`http://drupalproject.ddev.site/jsonapi/user/user`,{
+                const res= await axios.get(`/jsonapi/user/user  `,{
                     auth:{
 
                         username: import.meta.env.VITE_username,
@@ -22,7 +22,8 @@ const EmployeRecords = () => {
                 }
             );
                 // const data= await res.data
-                console.log(res);
+                // console.log(res.data.data[0].attributes.display_name);
+                setUsers(res.data.data)
         }catch(error)
     {
         console.log(error);
@@ -31,7 +32,15 @@ const EmployeRecords = () => {
 
   return (
     <div>
-      
+      <h2>Employee Names</h2>
+      <ul>
+        {users.map((user) => (
+          <li key={user.id}>
+            
+            {user.attributes.display_name}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
