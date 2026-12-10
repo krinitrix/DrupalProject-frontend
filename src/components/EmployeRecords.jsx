@@ -33,7 +33,7 @@ const EmployeRecords = () => {
 
   return (
     <div>
-      <h1>Employee Names</h1>
+      <h1 className='text-center'>Employee Names</h1>
       
           <div className="container">
               <table className="table table-bordered table-striped table-hover">

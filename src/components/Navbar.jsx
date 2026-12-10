@@ -24,6 +24,8 @@ const Navbar = () => {
                     <div className="drawer-header">
                         <h5 className="drawer-title" id="navbarDrawerLabel">Menu</h5>
                         <button type="button" className="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                        
+                        
                     </div>
                     <div className="drawer-body mb-2 md:mb-0">
                         <ul className="nav nav-pills navbar-nav me-auto">
@@ -38,17 +40,16 @@ const Navbar = () => {
                             <li className="nav-item">
 
                                 <button className="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
-                                    Menu
+                                    More options
                                 </button>
-                                <div className="menu">
-                                    <a className="menu-item" href="#">Action</a>
+                                <div className="menu" aria-expanded='true'>
+                                    <a className="menu-item" href="#">Add new User</a>
                                     <a className="menu-item" href="#">Another action</a>
                                     <hr className="menu-divider" />
-                                    <a className="menu-item" href="#">Something else here</a>
+                                    <a className="menu-item" href="#" aria-label="logout">Log Out</a>
                                 </div>
                             </li>
-                            <li className="nav-item">
-                            </li>
+                           
                         </ul>
                         <form className="hstack gap-2" role="search">
                             <input className="form-control" type="search" placeholder="Search" aria-label="Search" />
