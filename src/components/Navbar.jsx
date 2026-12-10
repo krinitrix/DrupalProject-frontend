@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 
 const Navbar = () => {
@@ -43,8 +44,8 @@ const Navbar = () => {
                                     More options
                                 </button>
                                 <div className="menu" aria-expanded='true'>
-                                    <a className="menu-item" href="#">Add new User</a>
-                                    <a className="menu-item" href="#">Another action</a>
+                                    <Link className="menu-item" to={'/addUser'}>Add User</Link>
+                                    <Link className="menu-item" to={'/'}>All Users</Link>
                                     <hr className="menu-divider" />
                                     <a className="menu-item" href="#" aria-label="logout">Log Out</a>
                                 </div>
