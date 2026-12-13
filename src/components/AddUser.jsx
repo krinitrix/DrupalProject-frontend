@@ -1,10 +1,20 @@
+import axios from 'axios'
 import React from 'react'
 
 function AddUser() {
+
+    const handleSubmit=(e)=>{
+        e.preventDefault()
+        const name=e.target.name.value
+        const email=e.target.email.value
+        const password=e.target.password.value
+
+        // const res=axios.post("")
+    }
     return (
         <div>
             <h1 className='h2 text-center' >Enter New User Details</h1>
-            <form action="">
+            <form onSubmit={handleSubmit}>
                 <div className="container">
                     
                         
@@ -22,7 +32,7 @@ function AddUser() {
                                     <input type="password" name="password" id="" className="form-control" />
                                 </div>
                                 <div className="col col-12 col-sm-4 col-md-4">
-                                    <button type="submit" className='theme-primary btn-solid mt-5 w-100' >Submit</button>
+                                    <button type="submit" className='theme-primary btn-solid mt-5 w-100'  >Submit</button>
                                 </div>
                                 <div className="col col-12 col-sm-4 col-md-4">
                                     <button type="submit" className='theme-danger btn-outline responsive-btn mt-5 w-100' >Clear</button>
