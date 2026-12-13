@@ -3,13 +3,36 @@ import React from 'react'
 
 function AddUser() {
 
-    const handleSubmit=(e)=>{
+    const handleSubmit=async (e)=>{
         e.preventDefault()
         const name=e.target.name.value
         const email=e.target.email.value
         const password=e.target.password.value
 
         // const res=axios.post("")
+        const payload = {
+    name: [{ value: name }],
+    mail: [{ value: email }],
+    pass: [{ value: password }],
+    status: [{ value: true }]
+};
+        try{
+                const res=await axios.post("/entity/user?_format=json",payload,{
+                     auth:{
+
+                        username: import.meta.env.VITE_username,
+                        password: import.meta.env.VITE_password,
+
+                    },
+                    headers:{
+                                'AUTH-METHOD': import.meta.env.VITE_AUTH_METHOD,
+                                'Accept': 'application/json',
+                                'Content-Type': 'application/json'
+                                }
+                })
+        }catch(error){
+            console.log(error)
+        }
     }
     return (
         <div>

@@ -16,8 +16,8 @@ const EmployeRecords = () => {
                     },
                     headers:{
                         'AUTH-METHOD': import.meta.env.VITE_AUTH_METHOD,
-                        'Accept': 'application/vnd.api+json',
-                        'Content-Type': 'application/vnd.api+json'
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
                         }
                 }
             );

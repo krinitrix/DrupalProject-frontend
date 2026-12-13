@@ -15,6 +15,10 @@ export default defineConfig({
         changeOrigin: true,
         secure: false,
       },
+      '/entity':{
+        target:'http://drupalproject.ddev.site',
+        changeOrigin: true
+      }
     },
   },
 })
