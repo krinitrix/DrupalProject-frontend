@@ -63,7 +63,7 @@ function AddUser() {
                                     <button type="submit" className='theme-primary btn-solid mt-5 w-100'  >Submit</button>
                                 </div>
                                 <div className="col col-12 col-sm-4 col-md-4">
-                                    <button type="submit" className='theme-danger btn-outline responsive-btn mt-5 w-100' >Clear</button>
+                                    <button type='reset' className='theme-danger btn-outline responsive-btn mt-5 w-100' >Clear</button>
                                 </div>
                             </div>
 
